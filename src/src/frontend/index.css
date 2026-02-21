@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* Dragon Games Store Theme - Clean white with black text and blue accents */
+    --background: 1 0 0; /* Pure white */
+    --foreground: 0.0 0 0; /* Pure black */
+    --card: 0.99 0 0; /* Slightly off-white for cards */
+    --card-foreground: 0.0 0 0; /* Black text on cards */
+    --popover: 1 0 0;
+    --popover-foreground: 0.0 0 0;
+    --primary: 0.55 0.20 265; /* Vibrant blue - #3B82F6 equivalent */
+    --primary-foreground: 1 0 0; /* White text on blue */
+    --secondary: 0.95 0 0; /* Light gray */
+    --secondary-foreground: 0.0 0 0;
+    --muted: 0.96 0 0;
+    --muted-foreground: 0.45 0 0; /* Medium gray */
+    --accent: 0.55 0.20 265; /* Blue accent matching primary */
+    --accent-foreground: 1 0 0;
+    --destructive: 0.55 0.22 25; /* Red for delete actions */
+    --destructive-foreground: 1 0 0;
+    --border: 0.90 0 0; /* Light gray border */
+    --input: 0.90 0 0;
+    --ring: 0.55 0.20 265; /* Blue focus ring */
+    --chart-1: 0.55 0.20 265;
+    --chart-2: 0.6 0.18 200;
+    --chart-3: 0.5 0.22 300;
+    --chart-4: 0.65 0.15 150;
+    --chart-5: 0.7 0.18 350;
+    --sidebar: 0.99 0 0;
+    --sidebar-foreground: 0.0 0 0;
+    --sidebar-primary: 0.55 0.20 265;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.95 0 0;
+    --sidebar-accent-foreground: 0.0 0 0;
+    --sidebar-border: 0.90 0 0;
+    --sidebar-ring: 0.55 0.20 265;
+  }
+
+  .dark {
+    --background: 0.0 0 0; /* Pure black */
+    --foreground: 1 0 0; /* White text */
+    --card: 0.10 0 0; /* Dark gray for cards */
+    --card-foreground: 1 0 0;
+    --popover: 0.10 0 0;
+    --popover-foreground: 1 0 0;
+    --primary: 0.60 0.22 265; /* Brighter blue for dark mode */
+    --primary-foreground: 1 0 0;
+    --secondary: 0.15 0 0;
+    --secondary-foreground: 1 0 0;
+    --muted: 0.15 0 0;
+    --muted-foreground: 0.65 0 0;
+    --accent: 0.60 0.22 265;
+    --accent-foreground: 1 0 0;
+    --destructive: 0.60 0.24 25;
+    --destructive-foreground: 1 0 0;
+    --border: 0.20 0 0;
+    --input: 0.20 0 0;
+    --ring: 0.60 0.22 265;
+    --chart-1: 0.60 0.22 265;
+    --chart-2: 0.65 0.20 200;
+    --chart-3: 0.55 0.24 300;
+    --chart-4: 0.70 0.18 150;
+    --chart-5: 0.75 0.20 350;
+    --sidebar: 0.10 0 0;
+    --sidebar-foreground: 1 0 0;
+    --sidebar-primary: 0.60 0.22 265;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.15 0 0;
+    --sidebar-accent-foreground: 1 0 0;
+    --sidebar-border: 0.20 0 0;
+    --sidebar-ring: 0.60 0.22 265;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
