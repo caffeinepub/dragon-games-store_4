@@ -238,7 +238,7 @@ export default function AdminPanel({ onNavigateToHome }: AdminPanelProps) {
           <CardHeader>
             <CardTitle>Game Management</CardTitle>
             <CardDescription>
-              Add, edit, or remove games from your store
+              Add, edit, or remove games from your store ({games.length} {games.length === 1 ? "game" : "games"} total)
             </CardDescription>
           </CardHeader>
           <CardContent>

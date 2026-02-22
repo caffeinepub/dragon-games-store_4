@@ -7,7 +7,8 @@ import LoginButton from "../components/LoginButton";
 import type { Game } from "../backend";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Settings, Heart, Gamepad2, Search } from "lucide-react";
+import { Settings, Heart, Gamepad2, Search, RefreshCw } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { SiPlaystation, SiSteam } from "react-icons/si";
 
 interface HomePageProps {
@@ -15,13 +16,18 @@ interface HomePageProps {
 }
 
 export default function HomePage({ onNavigateToAdmin }: HomePageProps) {
-  const { data: games = [], isLoading } = useGetAllGames();
+  const { data: games = [], isLoading, isFetching } = useGetAllGames();
   const { data: isAdmin } = useIsCallerAdmin();
   const { identity } = useInternetIdentity();
+  const queryClient = useQueryClient();
   const [selectedGame, setSelectedGame] = useState<Game | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   const isAuthenticated = !!identity;
+
+  const handleRefresh = () => {
+    queryClient.invalidateQueries({ queryKey: ["games"] });
+  };
 
   // Filter games by search query
   const filteredGames = useMemo(() => {
@@ -91,23 +97,40 @@ export default function HomePage({ onNavigateToAdmin }: HomePageProps) {
 
         {/* Games grid */}
         <section>
-          {/* Search bar */}
+          {/* Search bar and controls */}
           <div className="mb-8 max-w-2xl mx-auto">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                type="text"
-                placeholder="Search games by title..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 h-12 text-base"
-              />
+            <div className="flex gap-3 items-center">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                  type="text"
+                  placeholder="Search games by title..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10 h-12 text-base"
+                />
+              </div>
+              <Button
+                onClick={handleRefresh}
+                variant="outline"
+                size="icon"
+                className="h-12 w-12 shrink-0"
+                disabled={isFetching}
+                title="Refresh games"
+              >
+                <RefreshCw className={`h-5 w-5 ${isFetching ? "animate-spin" : ""}`} />
+              </Button>
             </div>
-            {searchQuery && (
-              <p className="text-sm text-muted-foreground mt-2 text-center">
-                {filteredGames.length} {filteredGames.length === 1 ? "game" : "games"} found
+            <div className="flex items-center justify-between mt-2">
+              <p className="text-sm text-muted-foreground">
+                {games.length} {games.length === 1 ? "game" : "games"} in catalog
               </p>
-            )}
+              {searchQuery && (
+                <p className="text-sm text-muted-foreground">
+                  {filteredGames.length} {filteredGames.length === 1 ? "result" : "results"} found
+                </p>
+              )}
+            </div>
           </div>
 
           {isLoading ? (
